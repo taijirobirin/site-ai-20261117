@@ -6,6 +6,7 @@
   <title>山本珈琲｜築200年の古民家でくつろぎの珈琲時間を</title>
   <!-- ★フォントを Google Fonts から使うときは、ここに <link> を足す（授業の「文字」の項を見る） -->
   <link rel="stylesheet" href="style.css">
+  <script src="hero.js" defer></script>
 </head>
 <body>
   <!-- ★設計図（用紙）の上から順に、書き換える。部品は、増やしても、減らしてもよい。順番も、設計図に合わせて変える -->
@@ -28,10 +29,16 @@
   <main>
     <!-- 最初の画面（ファーストビュー）：何のサイトか、だれ向けか、してほしい行動 -->
     <section class="hero">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide is-active"></div>
+        <div class="hero-slide"></div>
+        <div class="hero-slide"></div>
+      </div>
       <div class="inner">
         <h1>築123年の古民家でくつろぎの珈琲時間を</h1>
         <p>ひとこと説明。だれに、何を伝えるサイトなのか。</p>
         <a class="btn" href="#access">してほしい行動のボタン</a>
+        <button class="hero-toggle" type="button" hidden>スライドショーを停止</button>
       </div>
     </section>
 
