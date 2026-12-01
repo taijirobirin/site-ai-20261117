@@ -181,3 +181,34 @@ main > .inner form :focus-visible {
   outline-offset: 2px;
 }
 
+.card, .btn, button {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover,
+.card:focus-visible,
+.card:has(:focus-visible),
+.btn:hover,
+.btn:focus-visible,
+button:hover,
+button:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px var(--main);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn, button {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:focus-visible,
+  .card:has(:focus-visible),
+  .btn:hover,
+  .btn:focus-visible,
+  button:hover,
+  button:focus-visible {
+    transform: none;
+  }
+}
+
