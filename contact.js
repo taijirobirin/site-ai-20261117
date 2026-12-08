@@ -1,4 +1,4 @@
-const ENDPOINT = 'ここにURLを貼る';
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzwIJ9BAjG82-ExWGuH5NGPM1_obtnPgKX5n4P27T-r2BXAMFqiM3uGL2BdIbw1Db-r2Q/exec';
 
 const form = document.querySelector('form');
 const nameField = document.getElementById('name');
