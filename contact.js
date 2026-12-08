@@ -1,3 +1,5 @@
+const ENDPOINT = 'ここにURLを貼る';
+
 const form = document.querySelector('form');
 const nameField = document.getElementById('name');
 const emailField = document.getElementById('email');
@@ -5,6 +7,9 @@ const subjectField = document.getElementById('subject');
 const messageField = document.getElementById('message');
 const consentField = document.getElementById('consent');
 const confirmation = document.getElementById('confirmation');
+const websiteField = form.querySelector('[name="website"]');
+const submitButton = form.querySelector('button[type="submit"]');
+const sendResult = document.getElementById('send-result');
 
 function setError(field, message) {
   document.getElementById(`${field.id}-error`).textContent = message;
@@ -27,9 +32,11 @@ form.addEventListener('change', () => {
   confirmation.hidden = true;
 });
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (submitButton.disabled) return;
   confirmation.hidden = true;
+  sendResult.textContent = '';
 
   const errors = [
     [nameField, nameField.value.trim() ? '' : 'お名前を入力してください。'],
@@ -61,4 +68,34 @@ form.addEventListener('submit', (event) => {
   document.getElementById('confirm-message').textContent = messageField.value;
   document.getElementById('confirm-consent').textContent = '同意する';
   confirmation.hidden = false;
+
+  const data = {
+    name: nameField.value,
+    email: emailField.value,
+    kind: subjectField.value,
+    message: messageField.value,
+    agree: consentField.checked,
+    website: websiteField.value
+  };
+  const originalButtonText = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = '送信しています…';
+
+  try {
+    const response = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    sendResult.textContent = response.ok && result.ok
+      ? '送信しました'
+      : result.error || '送信に失敗しました。';
+  } catch (error) {
+    console.error('送信に失敗しました。', error);
+    sendResult.textContent = '通信に失敗しました。時間をおいて再度お試しください。';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+  }
 });

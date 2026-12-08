@@ -57,11 +57,14 @@
           <label for="consent">お問い合わせ内容の送信に同意する（必須）</label>
           <span id="consent-error" style="display: block; color: var(--error)"></span>
         </p>
+        <div aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden">
+          <input type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
         <button type="submit">送信</button>
       </form>
+      <p id="send-result" role="status"></p>
       <section id="confirmation" aria-live="polite" hidden>
         <h2>入力内容の確認</h2>
-        <p>送信はされていません。</p>
         <dl>
           <dt>お名前</dt><dd id="confirm-name" style="overflow-wrap: anywhere"></dd>
           <dt>メールアドレス</dt><dd id="confirm-email" style="overflow-wrap: anywhere"></dd>
