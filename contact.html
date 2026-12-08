@@ -14,16 +14,23 @@
       <a class="logo" href="index.html">山本珈琲</a>
       <nav>
         <ul>
-          <li><a href="index.html#features">メニュー1</a></li>
-          <li><a href="index.html#about">メニュー2</a></li>
-          <li><a href="index.html#access">メニュー3</a></li>
-          <li><a href="index.html#features">メニュー4</a></li>
-          <li><a href="index.html#access">メニュー5</a></li>
-          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#features">こだわり</a></li>
+          <li><a href="menu.html">メニュー</a></li>
+          <li><a href="index.html#about">お店について</a></li>
+          <li><a href="index.html#access">アクセス</a></li>
+          <li><a href="contact.html" aria-current="page">お問い合わせ</a></li>
         </ul>
       </nav>
     </div>
   </header>
+
+  <nav class="breadcrumbs" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="index.html">トップ</a></li>
+      <li aria-current="page">お問い合わせ</li>
+    </ol>
+  </nav>
 
   <main>
     <div class="inner">
@@ -57,7 +64,7 @@
           <label for="consent">お問い合わせ内容の送信に同意する（必須）</label>
           <span id="consent-error" style="display: block; color: var(--error)"></span>
         </p>
-        <div aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden">
+        <div class="honeypot" aria-hidden="true">
           <input type="text" name="website" tabindex="-1" autocomplete="off">
         </div>
         <button type="submit">送信</button>

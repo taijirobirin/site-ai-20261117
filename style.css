@@ -64,6 +64,19 @@ h3 {
 .site-header nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
 .site-header nav a { color: var(--text); text-decoration: none; }
 .site-header nav a:hover { text-decoration: underline; }
+.site-header nav a[aria-current="page"] {
+  color: var(--main);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: .12em;
+  text-underline-offset: .3em;
+}
+
+.breadcrumbs { max-width: 960px; margin: 0 auto; padding: var(--s1) var(--s3) 0; font-size: .9rem; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .5rem; }
+.breadcrumbs li + li::before { content: "/"; margin-right: .5rem; color: var(--main); }
+.breadcrumbs a { color: var(--main); }
+.breadcrumbs [aria-current="page"] { font-weight: 700; }
 
 /* ---- 5. 最初の画面 ---- */
 .hero { background-color: var(--main); color: var(--base); padding-top: var(--s4); padding-bottom: var(--s4); }
@@ -91,6 +104,7 @@ footer { background-color: var(--text); color: var(--base); font-size: .85rem; p
 /* ---- 7. スマホ：1列に（★自分のページに合わせて、確かめる・直す） ---- */
 @media (max-width: 700px) {
   .cards { grid-template-columns: 1fr; }
+  .menu-categories { grid-template-columns: 1fr; }
   .info dl { grid-template-columns: 1fr; gap: 0; }
   .info dd { margin-bottom: var(--s2); }
   /* ★メニューが、スマホで、窮屈なときは、ここで直す */
@@ -175,6 +189,27 @@ main > .inner form button {
   font-weight: 700;
   cursor: pointer;
 }
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---- メニューページ ---- */
+.menu-intro { margin-bottom: var(--s3); }
+.menu-categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+.menu-category h2 { color: var(--main); font-size: 1.3rem; margin-bottom: var(--s2); }
+.menu-list { list-style: none; padding: 0; }
+.menu-item { padding: var(--s2) 0; border-top: 1px solid var(--base); }
+.menu-item-heading { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s1); }
+.menu-item-heading h3 { color: var(--main); font-size: 1rem; }
+.menu-item-heading span { flex-shrink: 0; font-weight: 700; }
+.menu-item p { margin-top: .25rem; font-size: .9rem; }
+.menu-note { margin-top: var(--s3); font-size: .9rem; }
+.menu-contact { margin-top: var(--s3); }
 
 main > .inner form :focus-visible {
   outline: 3px solid var(--main);
